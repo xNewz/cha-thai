@@ -1,64 +1,57 @@
-# 🧋 Cha Thai Theme for VS Code
+# Cha Thai 🧋
 
-[![VS Marketplace](https://img.shields.io/visual-studio-marketplace/v/pargornru.cha-thai?style=flat-square)](https://marketplace.visualstudio.com/items?itemName=pargornru.cha-thai)
-[![Downloads](https://img.shields.io/visual-studio-marketplace/d/pargornru.cha-thai?style=flat-square)](https://marketplace.visualstudio.com/items?itemName=pargornru.cha-thai)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](LICENSE)
+[Install from VS Marketplace](https://marketplace.visualstudio.com/items?itemName=pargornru.cha-thai) · [Star on GitHub](https://github.com/xNewz/cha-thai) · [Report a color issue](https://github.com/xNewz/cha-thai/issues)
 
-**Cha Thai** is a professional, elegant, and vibrant Visual Studio Code theme family inspired by traditional Thai milk tea. Designed with long coding sessions in mind, it provides a warm and comfortable visual experience without compromising on syntax clarity.
+Cha Thai brings the colors of Thai milk tea to VS Code. Choose **Cha Thai** for a cream editor with burnt orange keywords or **Cha Thai Dark** for warm amber on cocoa. Both use pandan green for strings and plum for types.
 
-The theme now includes both **Light** and **Dark** variants to suit your environment and preferences.
+## Screenshots
 
----
+The same TypeScript file in VS Code on macOS, with semantic highlighting enabled.
 
-## ✨ Features
+### Cha Thai · Light
 
-- 🌿 **Ergonomic & Professional** — Muted, desaturated color palettes designed to reduce eye strain during extended use.
-- 🧋 **Dual Themes** — Includes **Cha Thai** (Light) for daytime focus and **Cha Thai Dark** for low-light environments.
-- 🎯 **Syntax Clarity** — Carefully tuned token colors across all major programming languages.
-- 🎨 **UI Harmony** — Consistent, minimal, and elegant accent colors across the sidebar, tabs, and status bar.
+![Cha Thai light theme in VS Code showing tea.ts on a cream background](assets/light.png)
 
----
+### Cha Thai Dark
 
-## 🖌️ Theme Variants
+![Cha Thai Dark in VS Code showing the same tea.ts file on a cocoa background](assets/dark.png)
 
-### ☀️ Cha Thai (Light)
-A soft, warm cream background paired with muted terracotta and cocoa accents. It brings the refreshing vibe of Thai tea into a clean, professional workspace.
+## Get started
 
-### 🌙 Cha Thai Dark
-A deep, rich charcoal brown background that makes the Thai tea orange accents pop beautifully. Perfect for developers who prefer a sleek, dark aesthetic.
+Search Extensions for `@id:pargornru.cha-thai` or run
 
----
+```sh
+code --install-extension pargornru.cha-thai
+```
 
-## 🚀 Installation
+Open **Preferences: Color Theme** from the Command Palette and select **Cha Thai** or **Cha Thai Dark**.
 
-1. Open **VS Code**
-2. Go to **Extensions** (`Ctrl+Shift+X` or `⇧⌘X` on macOS)
-3. Search for **Cha Thai**
-4. Click **Install**
-5. Open the **Command Palette** (`Ctrl+Shift+P` or `⇧⌘P`), type `Preferences: Color Theme`, and select either **Cha Thai** or **Cha Thai Dark**.
+To follow your system appearance, add these settings to your VS Code user settings.
 
----
+```json
+{
+  "window.autoDetectColorScheme": true,
+  "workbench.preferredLightColorTheme": "Cha Thai",
+  "workbench.preferredDarkColorTheme": "Cha Thai Dark"
+}
+```
 
-## 🤝 Contributing & Feedback
+## Preview the palette
 
-Pull requests and suggestions are always welcome!
-If you find an issue, want to improve the theme, or suggest new syntax highlighting rules, feel free to open an **Issue** or a **Pull Request** on [GitHub](https://github.com/xNewz/cha-thai).
+Open [docs/index.html](https://github.com/xNewz/cha-thai/blob/main/docs/index.html) locally after cloning the repository. Switch between TypeScript, Python and CSS in either theme. The preview illustrates selected token colors. Language extensions and semantic highlighting can change how VS Code displays your code.
 
----
+| Color | Light | Dark |
+| --- | --- | --- |
+| Editor | `#FFF8EB` | `#26221E` |
+| Text | `#39271F` | `#F6E6D5` |
+| Keywords | `#A13D0A` | `#FFA764` |
+| Strings | `#396431` | `#AAD598` |
+| Comments | `#795F50` | `#C4AA95` |
 
-## 🧑‍💻 Development
+## Help tune the colors
 
-- Open the repository in VS Code and press `F5` to launch the Extension Development Host.
-- Edit `themes/cha-thai-color-theme.json` or `themes/cha-thai-dark-color-theme.json`.
-- Reload the Development Host window to see changes instantly.
+Found a hard-to-read token? Include the theme, language, extension and a short code sample in your issue. **Developer: Inspect Editor Tokens and Scopes** can help identify the rule.
 
----
+To test changes, open this repository in VS Code, press F5 and select the theme in the Extension Development Host. Edit the JSON files in `themes/` and reload the window.
 
-## 📜 License
-
-Released under the [MIT License](LICENSE). 
-You are free to use, modify, and share this theme.
-
----
-
-<p align="center">☕ Enjoy coding with a cup of <strong>Cha Thai</strong> 🧋</p>
+[MIT license](LICENSE)

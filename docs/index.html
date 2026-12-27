@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cha Thai · A Thai milk tea theme for VS Code</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff4df;color:#402316;font:16px/1.5 system-ui}main{max-width:1100px;margin:auto;padding:24px 5%}nav,header,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}nav{border-bottom:1px solid #dcbfa2;padding-bottom:18px}a{color:inherit;font-weight:600}header{padding:44px 0}h1{font: bold clamp(72px,10vw,126px)/1 Georgia;letter-spacing:-.07em;margin:0}p{font-size:19px}small{font-weight:bold;letter-spacing:.17em;color:#973706}svg{width:26%;max-height:260px}button,.cta{border:none;background:#efdabe;color:inherit;border-radius:30px;padding:11px 19px;font:bold 15px system-ui;cursor:pointer;text-decoration:none}button[aria-pressed=true],.cta{background:#923508;color:white}button:hover,.cta:hover{filter:brightness(.9)}
+article{background:var(--bg);color:var(--fg);border-radius:18px;overflow:hidden;margin:18px 0;box-shadow:0 12px 32px #53230618;border:1px solid #95532333;min-width:0}
+.tabs{background:var(--rail);display:flex}.tabs button{background:none;color:inherit;border-radius:0;font:14px monospace;padding:16px}.tabs [aria-pressed=true]{background:var(--bg);box-shadow:inset 0 3px var(--kw)}
+pre{font:clamp(13px,2vw,19px)/1.8 Menlo,monospace;overflow:auto;padding:12px 22px}i{font-style:normal;color:var(--note);margin-right:24px}footer{padding:24px 0;font-size:14px}.chips{display:flex;flex-wrap:wrap;gap:15px;font:13px monospace}.chips span:before{content:'';display:inline-block;background:var(--ink);width:15px;height:15px;border:1px solid #56210044;vertical-align:middle;border-radius:50%;margin-right:6px}
+.shot main{padding:0;max-width:none}.shot nav,.shot .row,.shot footer,.shot .chips,.shot .cta{display:none}.shot header{padding:0 7%;height:270px}.shot svg{height:245px}.shot h1{font-size:106px}.shot p{margin:10px 0}.shot section{display:grid;grid-template-columns:1fr 1fr;gap:22px;padding:0 4%}.shot article{margin:0}.shot pre{font-size:19px}.shot .tabs{padding:14px 22px;font-weight:bold}
+@media(max-width:680px){header{padding:28px 0}svg{display:none}.tabs button{padding:13px 8px;font-size:12px}pre{padding:8px}i{margin-right:10px}p{font-size:16px}}
+</style>
+<main>
+<nav><b>ชาไทย　/　Cha Thai</b><a href="https://github.com/xNewz/cha-thai">★ Star on GitHub ↗</a></nav>
+<header><div><small>THAI MILK TEA FOR VS CODE</small><h1>Cha Thai</h1><p>Warm cream by day. Dark cocoa by night.</p>
+<a class="cta" href="https://marketplace.visualstudio.com/items?itemName=pargornru.cha-thai">View on Marketplace ↗</a></div>
+<svg viewBox="0 0 260 260" aria-label="Iced Thai tea" role="img">
+<circle cx="130" cy="135" r="112" fill="#ffd799"/><ellipse cx="131" cy="235" rx="80" ry="10" fill="#c76729"/>
+<g transform="rotate(8 130 130)" stroke="#492615" stroke-width="6" stroke-linejoin="round">
+<path d="M126 98L165 9l15 6-39 87" fill="#77a071"/>
+<path d="M62 65h136l-19 163q-50 14-98 0Z" fill="#fdf2cf"/>
+<path d="M72 97Q114 78 143 108T189 98L175 222Q130 235 85 222Z" stroke="none" fill="#e87516"/>
+<path d="M80 167q29 17 52 0t48 7l-5 48q-45 13-90 0" fill="#ae400e" stroke="none"/>
+<path d="M55 57h150v19H55Z" fill="#fff7db"/>
+<path d="M88 109l25-9 9 25-25 9zM142 123l25 7-7 25-25-7z" fill="#ffcb78" stroke="none"/>
+<path d="M104 192l12-11-12-10m28 23h18" fill="none" stroke="#fff4df" stroke-linecap="round"/></g></svg></header>
+<div class="row"><b>Preview the themes</b><div id="modes"></div></div>
+<section></section><div class="chips"></div>
+<footer><span>After installing, open Preferences → Color Theme and choose Cha Thai or Cha Thai Dark.</span><a href="https://github.com/xNewz/cha-thai/issues">Send feedback ↗</a></footer>
+</main>
+<script>
+const palettes=[["#FFF8EB","#39271F","#F5EADB","#A13D0A","#994200","#396431","#774285","#795F50","#704329"],["#26221E","#F6E6D5","#1F1C1A","#FFA764","#FFD086","#AAD598","#D9B6FF","#C4AA95","#F2D2AF"]]
+const samples={
+'tea.ts':`#note// Thai milk tea#
+#kwfunction# #fnbrew#(#viced#: #typeboolean#) {
+  #kwconst# #vtea# = #str"Cha Thai"#;
+  #kwreturn# #viced# ? #vtea# + #str" on ice"# : #vtea#;
+}
+
+#fnbrew#(#typetrue#);`,
+'tea.py':`#note@ Thai milk tea#
+#kwdef# #fnbrew#(#viced#):
+    #vtea# = #str"Cha Thai"#
+    #kwif# #viced#:
+        #kwreturn# #vtea# + #str" on ice"#
+    #kwreturn# #vtea#
+#fnbrew#(#typeTrue#)`,
+'tea.css':`#note/* Thai milk tea */#
+#fn.tea# {
+  #vdisplay#: #typeflex#;
+  #vgap#: #str1rem#;
+  #vcolor#: #strsienna#;
+  #vbackground#: #strcornsilk#;
+}`}
+const q=s=>document.querySelector(s), shot=location.hash==='#banner'
+let mode=0,file='tea.ts'
+function option(parent,label,active,action){
+ const b=document.createElement('button');b.textContent=label;b.setAttribute('aria-pressed',active);b.onclick=()=>{action();render();[...document.querySelectorAll('button')].find(x=>x.textContent===label)?.focus({preventScroll:true})};parent.append(b)
+}
+function render(){
+ q('section').replaceChildren();q('#modes').replaceChildren();q('.chips').replaceChildren()
+ ;['Light','Dark'].forEach((label,n)=>{
+ if(!shot){option(q('#modes'),label,n===mode,()=>mode=n);if(n!==mode)return}
+ const a=document.createElement('article')
+ palettes[n].forEach((c,i)=>{
+ a.style.setProperty('--'+['bg','fg','rail','kw','fn','str','type','note','v'][i],c)
+ if(i===2)return
+ const chip=document.createElement('span');chip.style.setProperty('--ink',c);chip.textContent=c;q('.chips').append(chip)
+ })
+ const tabs=document.createElement('div');tabs.className='tabs'
+ if(shot)tabs.textContent=label+'   /   '+file
+ else Object.keys(samples).forEach(k=>option(tabs,k,file===k,()=>file=k))
+ const pre=document.createElement('pre')
+ pre.innerHTML=samples[file].split('\n').map((l,j)=>'<i>'+(j+1)+'</i>'+l.replace(/#(kw|fn|str|type|note|v)(.*?)#/g,'<span style="color:var(--$1)">$2</span>')).join('\n').replace("@","#")
+ a.append(tabs,pre);q('section').append(a)
+ })
+}
+if(shot)document.body.className='shot'
+render()
+</script></html>

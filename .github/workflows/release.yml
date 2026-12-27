@@ -5,6 +5,9 @@ on:
     types: [published]
   workflow_dispatch: {}
 
+permissions:
+  contents: write
+
 jobs:
   build-and-publish:
     runs-on: ubuntu-latest
@@ -15,7 +18,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
 
       - name: Install vsce and ovsx
         run: |
@@ -35,13 +38,13 @@ jobs:
             *.vsix
 
       - name: Publish to VS Marketplace
-        if: secrets.VSCE_TOKEN != ''
         run: |
-          vsce publish --packagePath *.vsix
+          if [ -n "$VSCE_PAT" ]; then vsce publish --packagePath *.vsix; else echo "Marketplace skipped"; fi
         env:
           VSCE_PAT: ${{ secrets.VSCE_TOKEN }}
 
       - name: Publish to Open VSX
-        if: secrets.OVSX_TOKEN != ''
+        env:
+          OVSX_PAT: ${{ secrets.OVSX_TOKEN }}
         run: |
-          ovsx publish *.vsix -p ${{ secrets.OVSX_TOKEN }}
+          if [ -n "$OVSX_PAT" ]; then ovsx publish *.vsix -p "$OVSX_PAT"; else echo "Open VSX skipped"; fi

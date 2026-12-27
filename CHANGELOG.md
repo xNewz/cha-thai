@@ -5,7 +5,13 @@ All notable changes to the **Cha Thai** extension will be documented in this fil
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.0.0] - 2026-12-27
+
+- Separate syntax and semantic colors for light and dark editors.
+- Warm cream editor background, brighter dark cursor and coordinated selection colors.
+- Side-by-side preview and a local interactive demo in docs/index.html.
+
+## [0.0.4]
 
 ### Added
 - **Cha Thai Dark**: A brand-new dark theme variant with deep charcoal brown backgrounds and elegant Thai tea accents.

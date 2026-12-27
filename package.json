@@ -1,8 +1,8 @@
 {
   "name": "cha-thai",
   "displayName": "Cha Thai",
-  "description": "A rich and vibrant VS Code theme inspired by Thai milk tea. Warm tones, smooth syntax highlighting – perfect for refreshing your code sessions.",
-  "version": "0.0.4",
+  "description": "A Thai milk tea theme for VS Code. Switch between warm cream and dark cocoa with burnt orange, pandan green and plum syntax colors.",
+  "version": "1.0.0",
   "publisher": "pargornru",
   "license": "MIT",
   "engines": {
@@ -13,7 +13,7 @@
   ],
   "icon": "cha-thai-icon.jpg",
   "galleryBanner": {
-    "color": "#f9efe5",
+    "color": "#FFF8EB",
     "theme": "light"
   },
   "keywords": [
@@ -25,7 +25,10 @@
     "milk tea",
     "warm",
     "orange",
-    "brown"
+    "brown",
+    "dark",
+    "thai tea",
+    "cream"
   ],
   "contributes": {
     "themes": [
